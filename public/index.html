@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miller Lite Shithole Fraternity Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/millerlite/styles.css">
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+  
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="beer-icon">🍺</div>
+        <div class="title-block">
+          <h1>Miller Lite Shithole Fraternity Tour</h1>
+          <select id="season-select" class="season-dropdown">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-view="standings">Standings</button>
+        <button class="nav-btn" data-view="tournaments">Results</button>
+        <button class="nav-btn" data-view="picks" id="picks-nav" style="display:none;">My Picks</button>
+        <button class="auth-btn" id="auth-btn">Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Standings View -->
+    <section id="standings-view" class="view active">
+      <div class="view-header">
+        <h2>Leaderboard</h2>
+        <p class="subtitle">Fantasy standings through The Open Championship</p>
+      </div>
+      
+      <div class="standings-grid">
+        <div class="standings-table-container">
+          <table class="standings-table" id="standings-table">
+            <thead>
+              <tr>
+                <th class="rank-col">#</th>
+                <th class="player-col">Player</th>
+                <th class="city-col">City</th>
+                <th class="earnings-col">Earnings</th>
+                <th class="bonus-col">Bonus</th>
+                <th class="total-col">Total</th>
+                <th class="move-col">Move</th>
+                <th class="diff-col">+/-</th>
+              </tr>
+            </thead>
+            <tbody id="standings-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tournaments View -->
+    <section id="tournaments-view" class="view">
+      <div class="view-header">
+        <h2>Results</h2>
+      </div>
+      
+      <div class="tournaments-table-container" id="tournaments-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Tournament Detail Modal -->
+    <div class="modal" id="tournament-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <div class="modal-body" id="tournament-modal-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Player Detail Modal -->
+    <div class="modal" id="player-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-wide">
+        <button class="modal-close">&times;</button>
+        <div class="modal-body" id="player-modal-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-small">
+        <button class="modal-close">&times;</button>
+        <div class="modal-body">
+          <!-- Sign Up Form -->
+          <div class="auth-container" id="signup-form-container">
+            <h3>🍺 Join the League</h3>
+            <p class="auth-subtitle">Create your account for the 2026 season</p>
+            <form id="signup-form">
+              <input type="text" id="signup-name" placeholder="Your Name" required>
+              <input type="text" id="signup-city" placeholder="City (optional)">
+              <input type="email" id="signup-email" placeholder="Email" required>
+              <input type="password" id="signup-password" placeholder="Password" minlength="6" required>
+              <button type="submit" class="auth-submit">Create Account</button>
+            </form>
+            <div id="signup-message" class="auth-message"></div>
+            <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+          </div>
+          
+          <!-- Login Form -->
+          <div class="auth-container" id="login-form-container" style="display:none;">
+            <h3>🍺 Welcome Back</h3>
+            <p class="auth-subtitle">Sign in to make your picks</p>
+            <form id="login-form">
+              <input type="email" id="login-email" placeholder="Email" required>
+              <input type="password" id="login-password" placeholder="Password" required>
+              <button type="submit" class="auth-submit">Sign In</button>
+            </form>
+            <div class="auth-divider"><span>or</span></div>
+            <button type="button" class="auth-magic-link" id="magic-link-btn">Send Magic Link Instead</button>
+            <div id="login-message" class="auth-message"></div>
+            <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+          </div>
+          
+          <!-- User Menu (when logged in) -->
+          <div class="auth-container" id="user-menu-container" style="display:none;">
+            <h3>👋 <span id="user-menu-name"></span></h3>
+            <p class="auth-subtitle" id="user-menu-email"></p>
+            <button type="button" class="auth-submit signout-btn" id="signout-btn">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Picks View -->
+    <section id="picks-view" class="view">
+      <div class="view-header">
+        <h2>Make Your Pick</h2>
+        <p class="subtitle" id="picks-player-name"></p>
+      </div>
+      <div id="picks-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <p>🏌️ Fantasy Golf League Est. 2025 • It's Miller Time</p>
+  </footer>
+
+  <script src="/millerlite/app.js"></script>
+</body>
+</html>
+
